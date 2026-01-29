@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Շտրիխ կոդերի սկաները</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Շտրիխ կոդերի սկաները</h1>
+
+        <!-- Информация о сделке -->
+        <div class="deal-info">
+            <span>Գործարք ID: <strong id="deal-id">{{ deal_id }}</strong></span>
+            <span style="margin-left: 20px;">Պորտալ: <strong id="portal-domain">{{ domain }}</strong></span>
+        </div>
+
+        <!-- Единое поле ввода для поиска и сканирования -->
+        <div class="input-section">
+            <label for="main-input">Սկանավորել կամ փնտրել ապրանք:</label>
+            <input
+                type="text"
+                id="main-input"
+                placeholder="Շտրիխ կոդ կամ անուն"
+                autofocus
+            >
+            <div id="search-results" class="search-results"></div>
+            <div id="status-message" class="status-message"></div>
+        </div>
+
+        <!-- Список товаров -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2>Ապրանքների ցանկ</h2>
+                <button id="clear-btn" class="btn btn-secondary" disabled>Մաքրել ցանկը</button>
+            </div>
+            <div id="products-list" class="products-list">
+                <p class="empty-message">Ցանկը դատարկ է։ Սկանավորեք շտրիխ կոդը։</p>
+            </div>
+
+            <!-- Кнопка отправки -->
+            <button id="submit-btn" class="btn btn-primary" disabled>
+                Ուղարկել
+            </button>
+        </div>
+    </div>
+
+    <!-- Передача данных в JavaScript -->
+    <script>
+        const DEAL_ID = {{ deal_id }};
+        const DOMAIN = "{{ domain }}";
+        console.log('Սկզբնավորում:', {DEAL_ID, DOMAIN});
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
